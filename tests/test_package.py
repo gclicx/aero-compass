@@ -18,7 +18,7 @@ class PackageTests(unittest.TestCase):
     def test_portable(self):
         self.assertEqual((ROOT / "LICENSE").read_bytes(), (SKILL / "LICENSE").read_bytes())
         for path in SKILL.rglob("*"):
-            if path.is_file() and "__pycache__" not in path.parts:
+            if path.is_file() and "__pycache__" not in path.parts and path.name != "Converter.exe":
                 text = path.read_text(encoding="utf-8")
                 self.assertNotRegex(text, r"(?i)(?:[a-z]:[\\/]+users[\\/]|/home/|/Users/|\x00|\ufffd)")
                 self.assertFalse(path.is_symlink())

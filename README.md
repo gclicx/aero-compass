@@ -1,10 +1,27 @@
 # Aero Compass
 
-An independent [Agent Skill](https://agentskills.io/specification) for designing, implementing and reviewing Windows 7 and Windows Vista desktop interfaces. It helps an agent decide what a control should do, how to recover from a failed action and which guidance applies to the target version.
+Build working software that looks and behaves like a Windows 7 or Vista Aero application. This independent [Agent Skill](https://agentskills.io/specification) guides an AI coding agent from a feature request to a runnable application, including real actions, keyboard navigation, validation and recovery.
 
-> Use $aero-compass to review a Windows 7 export wizard. Exported files survive interruption. Specify the progress controls, closing behavior and verification steps. Cite the applicable pages.
+> Use $aero-compass to build a Windows 7 Aero text editor in C# and WPF. Implement Open, Save, Save As, keyboard shortcuts and unsaved changes handling. Build it, test a save and reopen cycle, and tell me how to launch it.
 
-A useful answer distinguishes **Stop** from **Cancel**, explains what remains on disk and tests interruption after the first file. See [worked examples](docs/examples.md) for complete scenarios.
+Use the existing project stack or specify one. A modern Windows host can retain its own frame while the client area uses an older theme. Running on original Windows 7 or Vista hardware is a separate compatibility requirement.
+
+## Try the included application
+
+![Rendered WPF converter client area showing 100 meters in feet](docs/converter.png)
+
+The [C# and XAML sample](skills/aero-compass/assets/converter) converts lengths using the current locale. It loads the framework's Aero theme unless high contrast is active. The image shows the client area with German number formatting.
+
+From the repository root in PowerShell on Windows with .NET Framework 4.8 and its C# compiler, run
+
+```powershell
+Set-Location skills/aero-compass/assets/converter
+.\build.cmd
+if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+.\Converter.exe
+```
+
+The executable embeds the XAML. The agent can reuse the layout and behavior independently of this particular utility. See the [build workflow](skills/aero-compass/references/build.md) and [additional scenarios](docs/examples.md).
 
 ## Install
 
@@ -26,7 +43,7 @@ Refresh the client's skill list or start a new session. Invoke `$aero-compass` w
 
 ## How it works
 
-The [entry point](skills/aero-compass/SKILL.md) routes each decision to one of 13 [references](skills/aero-compass/references). Agents open only relevant sections, then add related topics when the task crosses boundaries. This lets a label review stay small while a setup flow can also consider elevation, cancellation and shell integration.
+The [entry point](skills/aero-compass/SKILL.md) routes each decision to one of 14 [references](skills/aero-compass/references). Agents open only relevant sections, then add related topics when the task crosses boundaries. This lets a label review stay small while a setup flow can also consider elevation, cancellation and shell integration.
 
 | Looking for | Start here |
 | --- | --- |

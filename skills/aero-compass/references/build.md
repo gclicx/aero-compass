@@ -1,0 +1,33 @@
+# Build an Aero application
+
+Project implementation guidance interpreting the 2010 guide, especially WPF (pp. 24–32), frames (pp. 481–487), layout and typography (pp. 589–624) and color (pp. 625–634). The framework choices and example are independent project work.
+
+## Choose the application shape
+
+| Task | Starting structure | Complete the flow |
+| --- | --- | --- |
+| Manage files or records | Standard resizable frame, command band, optional navigation tree, details list with column headers, status strip | Open real data, select, act, refresh selection and counts. Keep recovery available when a path disappears. |
+| Edit documents | Document title, menu and compact toolbar, expanding editor | Wire New, Open, Save and Save As to actual storage. Resolve unsaved edits on closing or switching. |
+| Change preferences | Owned property sheet with related controls aligned in groups and a bottom command row | Stage values, validate, persist on acceptance and test reopening. Use Apply only for evaluable changes. |
+| Perform a small calculation | Compact utility window with labeled inputs, selectable result and a named default action | Handle valid, invalid and locale-specific input. Clear stale results after edits. |
+
+Pick only the commands the requested product needs. Connect mouse, keyboard and context-menu paths to the same operation. Omit placeholder commands. Keep long operations off the UI thread, report real progress and preserve completed work.
+
+## Reproduce the period
+
+- Retain standard window chrome, system menus and resizing. Keep glass confined to frame-adjacent areas where supported. A modern host can supply a modern title bar. Disclose that difference. Never change the user's desktop theme.
+- Start with a compact Segoe UI 9 pt interface (12 WPF device-independent units), white work surfaces, system text, understated separators, rectangular controls and a restrained command area. Use the [layout metrics](layout.md) as starting minima. Grow controls for translated text and scaling. Keep the work surface dominant.
+- Use familiar list headers, tree expanders, check marks, selection highlights and small functional icons. Reserve gradients for recognizable chrome and button states. Avoid oversized cards, floating pill buttons, decorative blur and dashboard tiles unless the task calls for them.
+- Implement normal, hovered, pressed, disabled, selected and keyboard-focused states where applicable. Keep focus distinct from selection. Respect system high contrast and user preferences. Verify the app remains operable without transparency or color.
+
+## Adapt to the stack
+
+**WPF on Windows.** The [sample](../assets/converter/Converter.xaml) loads the framework's Aero resource dictionary locally in the window. Its [application](../assets/converter/Converter.cs) skips that override in high contrast. Run [build.cmd](../assets/converter/build.cmd) from the sample directory on Windows with .NET Framework 4.8 and its C# compiler, then launch `.\Converter.exe`. Use `.\Converter.exe --self-test` to exercise the controls without displaying a window. Adapt the event handlers to the project's usual command model. Check theme availability on the target runtime.
+
+**WinForms or Win32.** Use themed common controls, shell pickers and system fonts. Native rendering follows the host. For a faithful older appearance on a newer host, scope any custom rendering to the application, retain accessibility semantics and compare rendered controls to the requested era.
+
+**Web or cross-platform.** Keep native semantic fields and buttons. Translate the layout into scalable units, use system font fallbacks and implement tab order, shortcuts and modal focus restoration. Use a single application frame. A simulated desktop window needs functioning window commands or should omit them. Treat platform-specific features such as taskbar integration as optional capabilities.
+
+## Acceptance pass
+
+Launch from a clean working directory. Complete one real task and inspect its output. Repeat using the keyboard. Trigger a recoverable failure, correct it and try again. Resize and inspect at 100%, 125% and 150% where available. Compare the rendered result with the requested era and identify host-controlled differences. Claim original-OS compatibility only after verifying dependencies and testing on that OS.
