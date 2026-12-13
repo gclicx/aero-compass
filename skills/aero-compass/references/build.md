@@ -19,6 +19,7 @@ Pick only the commands the requested product needs. Connect mouse, keyboard and 
 - Start with a compact Segoe UI 9 pt interface (12 WPF device-independent units), white work surfaces, system text, understated separators, rectangular controls and a restrained command area. Use the [layout metrics](layout.md) as starting minima. Grow controls for translated text and scaling. Keep the work surface dominant.
 - Use familiar list headers, tree expanders, check marks, selection highlights and small functional icons. Put file commands next to the file view and use the status strip for counts and routine results. Prefer a compact command band over a large introductory header in a working window. A wizard or task dialog can still use a prominent main instruction.
 - Implement normal, hovered, pressed, disabled, selected and keyboard-focused states where applicable. Keep focus distinct from selection. Respect system high contrast and user preferences. Verify the app remains operable without transparency or color.
+- Define the Aero accent once for the application or window. Derive shared gradient stops from that base color and bind the chosen surfaces to the resulting brush or theme variables. Use the [accent recipe](accent.md) for user-selected colors and event-driven changes.
 
 ## Adapt to the stack
 

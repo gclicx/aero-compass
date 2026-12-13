@@ -35,13 +35,17 @@
       <TextBlock Name="Problem" Grid.Row="4" Grid.ColumnSpan="2" Margin="0,7,0,0"
                  TextWrapping="Wrap" Visibility="Collapsed"/>
     </Grid>
-    <Border BorderThickness="0,1,0,0" Padding="11"
+    <Border Name="CommandStrip" BorderThickness="0,1,0,0" Padding="11"
             BorderBrush="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}"
-            Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}">
-      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-        <Button Name="ConvertButton" MinWidth="75" MinHeight="23" IsDefault="True">_Convert</Button>
-        <Button Name="Dismiss" MinWidth="75" MinHeight="23" Margin="7,0,0,0" IsCancel="True">Close</Button>
-      </StackPanel>
+            Background="{DynamicResource AeroAccentBrush}">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="7,0,0,0">
+          <Button Name="ConvertButton" MinWidth="75" MinHeight="23" IsDefault="True">_Convert</Button>
+          <Button Name="Dismiss" MinWidth="75" MinHeight="23" Margin="7,0,0,0" IsCancel="True">Close</Button>
+        </StackPanel>
+        <TextBlock Name="Status" VerticalAlignment="Center" TextWrapping="Wrap"
+                   Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+      </DockPanel>
     </Border>
   </StackPanel>
 </Window>

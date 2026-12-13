@@ -23,6 +23,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 
 The executable embeds the XAML. The agent can reuse the layout and behavior independently of this particular utility. See the [build workflow](skills/aero-compass/references/build.md) and [additional scenarios](docs/examples.md).
 
+Launch with `.\Converter.exe '--accent=#8040C0'` to set the base gradient to violet. A successful conversion temporarily shows the completion accent. Editing either input restores the chosen base color. See the [Aero accent recipe](skills/aero-compass/references/accent.md) for runtime integration in WPF and WebView.
+
 ## Install
 
 Clone the repository and copy the **entire** [aero-compass folder](skills/aero-compass) into the skill directory your agent scans. The installed path should end in `aero-compass/SKILL.md`. The Markdown workflow works offline without Python or a copy of the PDF.
@@ -43,7 +45,7 @@ Refresh the client's skill list or start a new session. Invoke `$aero-compass` w
 
 ## How it works
 
-The [entry point](skills/aero-compass/SKILL.md) routes each decision to one of 14 [references](skills/aero-compass/references). Agents open only relevant sections, then add related topics when the task crosses boundaries. This lets a label review stay small while a setup flow can also consider elevation, cancellation and shell integration.
+The [entry point](skills/aero-compass/SKILL.md) routes each decision to a [reference](skills/aero-compass/references). Agents open only relevant sections, then add related topics when the task crosses boundaries. This lets a label review stay small while a setup flow can also consider elevation, cancellation and shell integration.
 
 | Looking for | Start here |
 | --- | --- |

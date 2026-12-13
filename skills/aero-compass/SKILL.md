@@ -36,6 +36,7 @@ Open the smallest relevant reference first. For a narrow question, locate the ma
 | Focus, shortcuts, pointer, touch, pen, accessibility | [Interaction](references/interaction.md) |
 | Frames, window behavior, dialogs, wizards, properties | [Windows](references/windows.md) |
 | Spacing, sizing, alignment, typography, color | [Layout](references/layout.md) |
+| Configurable gradients or accent changes at runtime | [Aero accents](references/accent.md) |
 | Icons, motion, graphics, sound | [Visuals](references/visuals.md) |
 | Branding, setup, first run, printing | [Experiences](references/experiences.md) |
 | Desktop, Start, taskbar, notification area, gadgets | [Shell](references/shell.md) |
